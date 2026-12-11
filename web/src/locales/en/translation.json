@@ -436,5 +436,15 @@
     "Warnings": "Parse warnings:",
     "Whitelist": "IP whitelist",
     "WhitelistHint": "Leave empty to disable whitelist. Example: local:127.0.0.1 or 10.0.0.0/8"
-  }
+  },
+  "Videos": "videos",
+  "Nothing here yet": "Nothing here yet",
+  "Add your first torrent to start watching": "Add your first torrent to start watching",
+  "Streaming view": "Streaming view",
+  "List view": "List view",
+  "Streaming": "Streaming",
+  "List": "List",
+  "ContinueWatching": "Continue Watching",
+  "Add Torrent": "Add Torrent",
+  "MyTorrents": "My Torrents"
 }

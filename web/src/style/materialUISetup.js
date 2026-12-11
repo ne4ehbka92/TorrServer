@@ -7,6 +7,47 @@ export const THEME_MODES = { LIGHT: 'light', DARK: 'dark', AUTO: 'auto' }
 
 const typography = { fontFamily: 'Open Sans, sans-serif' }
 
+// Netflix-style red accent for interactive MUI elements in both themes
+const streamingOverrides = theme => ({
+  MuiButton: {
+    containedSecondary: {
+      backgroundColor: '#e50914',
+      '&:hover': { backgroundColor: '#f6121d' },
+    },
+    textSecondary: {
+      color: theme === 'dark' ? '#e5e5e5' : '#e50914',
+      '&:hover': {
+        backgroundColor: theme === 'dark' ? 'rgba(229, 9, 20, 0.15)' : 'rgba(229, 9, 20, 0.08)',
+      },
+    },
+  },
+  MuiSlider: {
+    colorSecondary: {
+      color: '#e50914',
+    },
+  },
+  MuiSwitch: {
+    colorSecondary: {
+      '&$checked': { color: '#e50914' },
+    },
+  },
+  MuiCheckbox: {
+    colorSecondary: {
+      '&$checked': { color: '#e50914' },
+    },
+  },
+  MuiRadio: {
+    colorSecondary: {
+      '&$checked': { color: '#e50914' },
+    },
+  },
+  MuiCircularProgress: {
+    colorSecondary: {
+      color: '#e50914',
+    },
+  },
+})
+
 export const darkTheme = createTheme({
   typography,
   palette: {
@@ -53,6 +94,7 @@ export const useMaterialUITheme = () => {
           secondary: { main: mainColors[theme].secondary },
         },
         overrides: {
+          ...streamingOverrides(theme),
           MuiTypography: {
             h6: {
               fontSize: '1.0rem',

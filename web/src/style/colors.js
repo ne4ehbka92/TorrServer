@@ -1,52 +1,60 @@
 import { rgba } from 'polished'
 
+// Streaming-service (Netflix-like) palette.
+// Dark is the primary "cinema" experience; light keeps the same accent but on paper.
+const NETFLIX_RED = '#e50914'
+const NETFLIX_RED_HOVER = '#f6121d'
+const CINEMA_BG = '#141414'
+const CINEMA_BG_SECONDARY = '#181818'
+const CINEMA_SURFACE = '#232323'
+
 export const themeColors = {
   light: {
     app: {
-      headerToggleColor: '#4db380',
-      appSecondaryColor: '#cbe8d9',
-      sidebarBGColor: '#575757',
-      sidebarFillColor: '#dee3e5',
-      paperColor: '#eeeeee',
+      headerToggleColor: NETFLIX_RED,
+      appSecondaryColor: '#f3f3f3',
+      sidebarBGColor: '#181818',
+      sidebarFillColor: '#e5e5e5',
+      paperColor: '#ffffff',
     },
     torrentCard: {
-      accentCardColor: '#337a57',
-      buttonBGColor: rgba('#337a57', 0.5),
-      cardPrimaryColor: '#00a572',
-      cardSecondaryColor: '#74c39c',
+      accentCardColor: NETFLIX_RED_HOVER,
+      buttonBGColor: rgba('#656565', 0.4),
+      cardPrimaryColor: '#ffffff',
+      cardSecondaryColor: '#ececec',
     },
     dialogTorrentDetailsContent: {
-      posterBGColor: '#74c39c',
-      gradientStartColor: '#e4f6ed',
-      gradientEndColor: '#b5dec9',
-      chacheSectionBGColor: '#88cdaa',
-      widgetFontColor: '#fff',
+      posterBGColor: '#d9d9d9',
+      gradientStartColor: '#f5f5f5',
+      gradientEndColor: '#e3e3e3',
+      chacheSectionBGColor: '#dedede',
+      widgetFontColor: '#141414',
       titleFontColor: '#000',
       subNameFontColor: '#7c7b7c',
       torrentFilesSectionBGColor: '#f1eff3',
     },
     detailedView: {
-      gradientStartColor: '#e4f6ed',
-      gradientEndColor: '#b5dec9',
+      gradientStartColor: '#f5f5f5',
+      gradientEndColor: '#e3e3e3',
       cacheSectionBGColor: '#fff',
     },
     addDialog: {
-      gradientStartColor: '#e4f6ed',
-      gradientEndColor: '#b5dec9',
+      gradientStartColor: '#f5f5f5',
+      gradientEndColor: '#e3e3e3',
       fontColor: '#000',
-      notificationErrorBGColor: '#cda184',
-      notificationSuccessBGColor: '#88cdaa',
-      languageSwitchBGColor: '#74c39c',
-      languageSwitchFontColor: '#e4f6ed',
-      posterBGColor: '#74c39c',
+      notificationErrorBGColor: '#c82e3f',
+      notificationSuccessBGColor: '#3a7d44',
+      languageSwitchBGColor: '#dcdcdc',
+      languageSwitchFontColor: '#141414',
+      posterBGColor: '#d9d9d9',
     },
     torrentFunctions: {
       fontColor: '#000',
     },
     table: {
-      defaultPrimaryColor: '#009879',
-      defaultSecondaryColor: '#00a383',
-      defaultTertiaryColor: '#03aa89',
+      defaultPrimaryColor: '#e8e8e8',
+      defaultSecondaryColor: '#f2f2f2',
+      defaultTertiaryColor: '#fafafa',
     },
     settingsDialog: {
       contentBG: '#f1eff3',
@@ -55,67 +63,75 @@ export const themeColors = {
   },
   dark: {
     app: {
-      headerToggleColor: '#545a5e',
-      appSecondaryColor: '#545a5e',
-      sidebarBGColor: '#323637',
-      sidebarFillColor: '#dee3e5',
-      paperColor: '#323637',
+      headerToggleColor: rgba('#ffffff', 0.12),
+      appSecondaryColor: CINEMA_BG,
+      sidebarBGColor: '#000000',
+      sidebarFillColor: '#e5e5e5',
+      paperColor: CINEMA_SURFACE,
     },
     torrentCard: {
-      accentCardColor: '#323637',
-      buttonBGColor: rgba('#323637', 0.5),
-      cardPrimaryColor: '#545a5e',
-      cardSecondaryColor: rgba('#dee3e5', 0.4),
+      accentCardColor: NETFLIX_RED,
+      buttonBGColor: rgba('#6f6f6f', 0.4),
+      cardPrimaryColor: CINEMA_BG_SECONDARY,
+      cardSecondaryColor: rgba('#ffffff', 0.08),
     },
     dialogTorrentDetailsContent: {
-      posterBGColor: rgba('#dee3e5', 0.4),
-      gradientStartColor: '#656f76',
-      gradientEndColor: '#545a5e',
-      chacheSectionBGColor: '#3c4244',
-      widgetFontColor: rgba('#fff', 0.8),
+      posterBGColor: rgba('#ffffff', 0.1),
+      gradientStartColor: CINEMA_BG_SECONDARY,
+      gradientEndColor: CINEMA_BG,
+      chacheSectionBGColor: CINEMA_SURFACE,
+      widgetFontColor: rgba('#fff', 0.9),
       titleFontColor: '#f1eff3',
-      subNameFontColor: '#dee3e5',
-      torrentFilesSectionBGColor: rgba('#545a5e', 0.9),
+      subNameFontColor: '#b3b3b3',
+      torrentFilesSectionBGColor: rgba('#181818', 0.95),
     },
     detailedView: {
-      gradientStartColor: '#656f76',
-      gradientEndColor: '#545a5e',
-      cacheSectionBGColor: '#949ca0',
+      gradientStartColor: CINEMA_BG_SECONDARY,
+      gradientEndColor: CINEMA_BG,
+      cacheSectionBGColor: CINEMA_SURFACE,
     },
     addDialog: {
-      gradientStartColor: '#656f76',
-      gradientEndColor: '#545a5e',
+      gradientStartColor: CINEMA_BG_SECONDARY,
+      gradientEndColor: CINEMA_BG,
       fontColor: '#fff',
       notificationErrorBGColor: '#c82e3f',
-      notificationSuccessBGColor: '#323637',
-      languageSwitchBGColor: '#545a5e',
-      languageSwitchFontColor: '#dee3e5',
-      posterBGColor: '#dee3e5',
+      notificationSuccessBGColor: CINEMA_SURFACE,
+      languageSwitchBGColor: CINEMA_SURFACE,
+      languageSwitchFontColor: '#e5e5e5',
+      posterBGColor: '#3a3a3a',
     },
     torrentFunctions: {
       fontColor: '#f1eff3',
     },
     table: {
-      defaultPrimaryColor: '#323637',
-      defaultSecondaryColor: rgba('#545a5e', 0.9),
-      defaultTertiaryColor: '#545a5e',
+      defaultPrimaryColor: CINEMA_BG_SECONDARY,
+      defaultSecondaryColor: rgba('#232323', 0.95),
+      defaultTertiaryColor: CINEMA_SURFACE,
     },
     settingsDialog: {
-      contentBG: '#5a6166',
-      footerBG: '#323637',
+      contentBG: '#1f1f1f',
+      footerBG: '#000000',
     },
   },
 }
 
 export const mainColors = {
   light: {
-    primary: '#00a572',
-    secondary: '#00a572',
+    primary: NETFLIX_RED,
+    secondary: NETFLIX_RED,
     labels: rgba('#000', 0.9),
   },
   dark: {
-    primary: '#323637',
-    secondary: '#dee3e5',
+    primary: CINEMA_BG,
+    secondary: '#e5e5e5',
     labels: rgba('#fff', 0.9),
   },
+}
+
+export const streamingColors = {
+  red: NETFLIX_RED,
+  redHover: NETFLIX_RED_HOVER,
+  cinemaBg: CINEMA_BG,
+  cinemaBgSecondary: CINEMA_BG_SECONDARY,
+  surface: CINEMA_SURFACE,
 }

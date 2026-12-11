@@ -442,5 +442,10 @@
     "Warnings": "Avertismente de parsare:",
     "Whitelist": "Listă albă IP",
     "WhitelistHint": "Lasă gol pentru dezactivare. Exemplu: local:127.0.0.1 sau 10.0.0.0/8"
-  }
+  },
+  "Streaming": "Redare",
+  "List": "Listă",
+  "ContinueWatching": "Continuă vizionarea",
+  "Add Torrent": "Adaugă torrent",
+  "MyTorrents": "Torrentele mele"
 }
