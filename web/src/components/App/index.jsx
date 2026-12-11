@@ -1,5 +1,6 @@
 import CssBaseline from '@material-ui/core/CssBaseline'
-import { createContext, useEffect, useState } from 'react'
+import { createContext, useEffect, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import Typography from '@material-ui/core/Typography'
 import {
   Menu as MenuIcon,
@@ -36,14 +37,24 @@ import PWAFooter from './PWAFooter'
 import { PWAInstallationGuide } from './PWAInstallationGuide'
 
 const snackbarIsClosed = JSON.parse(localStorage.getItem('snackbarIsClosed'))
+const storedViewMode = localStorage.getItem('viewMode')
 
 export const DarkModeContext = createContext()
 
 export default function App() {
+  const { t } = useTranslation()
   const [isDrawerOpen, setIsDrawerOpen] = useState(false)
   const [isDonationDialogOpen, setIsDonationDialogOpen] = useState(false)
   const [isSearchDialogOpen, setIsSearchDialogOpen] = useState(false)
   const [torrServerVersion, setTorrServerVersion] = useState('')
+  // 'grid' — classic list of torrents, 'streaming' — Netflix-like showcase
+  const [viewMode, setViewMode] = useState(storedViewMode === 'streaming' ? 'streaming' : 'grid')
+  const toggleViewMode = () =>
+    setViewMode(mode => {
+      const next = mode === 'streaming' ? 'grid' : 'streaming'
+      localStorage.setItem('viewMode', next)
+      return next
+    })
 
   const [isDarkMode, currentThemeMode, updateThemeMode, muiTheme] = useMaterialUITheme()
   const [currentLang, changeLang] = useChangeLanguage()
@@ -56,12 +67,22 @@ export default function App() {
     onSuccess: () => setIsOffline(false),
   })
   const [sortABC, setSortABC] = useState(false)
+  const [search, setSearch] = useState('')
   const handleClickSortABC = () => setSortABC(true)
   const handleClickSortDate = () => setSortABC(false)
 
   useEffect(() => {
     axios.get(echoHost()).then(({ data }) => setTorrServerVersion(data))
   }, [])
+
+  const filteredTorrents = useMemo(() => {
+    if (!torrents) return torrents
+    const query = search.trim().toLowerCase()
+    if (!query) return torrents
+    return torrents.filter(torrent =>
+      [torrent.title, torrent.name].some(name => (name || '').toLowerCase().includes(query)),
+    )
+  }, [torrents, search])
 
   return (
     <>
@@ -90,7 +111,7 @@ export default function App() {
                     style={{
                       justifySelf: 'end',
                       display: 'grid',
-                      gridTemplateColumns: isStandaloneApp ? 'repeat(4, 1fr)' : 'repeat(3, 1fr)',
+                      gridTemplateColumns: isStandaloneApp ? 'repeat(5, 1fr)' : 'repeat(4, 1fr)',
                       gap: '10px',
                     }}
                   >
@@ -99,6 +120,13 @@ export default function App() {
                         <SearchIcon />
                       </HeaderToggle>
                     )}
+
+                    <HeaderToggle
+                      onClick={toggleViewMode}
+                      title={viewMode === 'streaming' ? t('List') : t('Streaming')}
+                    >
+                      {viewMode === 'streaming' ? <ViewModuleIcon /> : <ViewStreamIcon />}
+                    </HeaderToggle>
 
                     <HeaderToggle onClick={() => (sortABC === true ? handleClickSortDate() : handleClickSortABC())}>
                       {sortABC === true ? <SortByAlphaIcon /> : <SortIcon />}
@@ -152,13 +180,22 @@ export default function App() {
                   setGlobalFilterCategory={setGlobalFilterCategory}
                 />
 
-                <TorrentList
-                  isOffline={isOffline}
-                  torrents={torrents}
-                  isLoading={isLoading}
-                  sortABC={sortABC}
-                  sortCategory={globalCategoryFilter}
-                />
+                {viewMode === 'streaming' ? (
+                  <StreamingView
+                    torrents={filteredTorrents}
+                    isLoading={isLoading}
+                    isOffline={isOffline}
+                    sortCategory={globalCategoryFilter}
+                  />
+                ) : (
+                  <TorrentList
+                    isOffline={isOffline}
+                    torrents={torrents}
+                    isLoading={isLoading}
+                    sortABC={sortABC}
+                    sortCategory={globalCategoryFilter}
+                  />
+                )}
 
                 <PWAFooter
                   isOffline={isOffline}

@@ -441,5 +441,10 @@
   "Nothing here yet": "Nothing here yet",
   "Add your first torrent to start watching": "Add your first torrent to start watching",
   "Streaming view": "Streaming view",
-  "List view": "List view"
+  "List view": "List view",
+  "Streaming": "Streaming",
+  "List": "List",
+  "ContinueWatching": "Continue Watching",
+  "Add Torrent": "Add Torrent",
+  "MyTorrents": "My Torrents"
 }

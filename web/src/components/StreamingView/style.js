@@ -371,3 +371,45 @@ export const EmptyState = styled.div`
     }
   `}
 `
+
+export const ShowcaseWrapper = styled.div`
+  grid-area: content;
+  padding: 20px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+
+  @media (max-width: 700px) {
+    padding: 10px;
+  }
+`
+
+export const LoadingWrapper = styled.div`
+  grid-area: content;
+  display: grid;
+  place-items: center;
+  height: 60vh;
+  overflow: auto;
+`
+
+export const SearchFieldWrapper = styled.div`
+  position: relative;
+  margin-top: 3px;
+
+  > .MuiSvgIcon-root {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .MuiOutlinedInput-input {
+    padding-left: 46px;
+  }
+
+  .MuiInputLabel-outlined:not(.MuiInputLabel-shrink) {
+    transform: translate(46px, 12px) scale(1);
+  }
+`

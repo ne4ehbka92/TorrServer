@@ -442,5 +442,10 @@
     "Warnings": "Предупреждения при анализ:",
     "Whitelist": "Бял списък IP",
     "WhitelistHint": "Празен списък изключва whitelist. Пример: local:127.0.0.1 или 10.0.0.0/8"
-  }
+  },
+  "Streaming": "Стрийминг",
+  "List": "Списък",
+  "ContinueWatching": "Продължи гледане",
+  "Add Torrent": "Добави торент",
+  "MyTorrents": "Моите торенти"
 }

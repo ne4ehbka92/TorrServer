@@ -2,8 +2,11 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import axios from 'axios'
 import ptt from 'parse-torrent-title'
+import CircularProgress from '@material-ui/core/CircularProgress'
+import TextField from '@material-ui/core/TextField'
 import PlayArrowIcon from '@material-ui/icons/PlayArrow'
 import AddIcon from '@material-ui/icons/Add'
+import SearchIcon from '@material-ui/icons/Search'
 import InfoOutlinedIcon from '@material-ui/icons/InfoOutlined'
 import CloseIcon from '@material-ui/icons/Close'
 import { getTorrServerHost, viewedHost } from 'utils/Hosts'
@@ -11,6 +14,8 @@ import { humanizeSize, removeRedundantCharacters } from 'utils/Utils'
 import { NoImageIcon } from 'icons'
 import VideoPlayer from 'components/VideoPlayer'
 import DialogTorrentDetailsContent from 'components/DialogTorrentDetailsContent'
+import AddDialog from 'components/Add/AddDialog'
+import NoServerConnection from 'components/TorrentList/NoServerConnection'
 import { StyledDialog } from 'style/CustomMaterialUiStyles'
 import { GETTING_INFO, IN_DB, CLOSED, PRELOAD, WORKING } from 'torrentStates'
 import { TORRENT_CATEGORIES } from 'components/categories'
@@ -37,6 +42,9 @@ import {
   PosterTitle,
   ProgressBadge,
   EmptyState,
+  ShowcaseWrapper,
+  SearchFieldWrapper,
+  LoadingWrapper,
 } from './style'
 
 const fileName = path => (path || '').split('\\').pop().split('/').pop()
@@ -191,12 +199,14 @@ const TorrentRow = ({ title, torrents, onView, onQuickPlay }) => {
   )
 }
 
-export default function StreamingView({ torrents, sortCategory, onOpenAdd }) {
+export default function StreamingView({ torrents, isLoading, isOffline, sortCategory }) {
   const { t } = useTranslation()
   const gstRuntime = useGStreamerRuntime()
   const [viewedHashes, setViewedHashes] = useState({})
   const [activeTorrent, setActiveTorrent] = useState(null)
   const [playing, setPlaying] = useState(null)
+  const [search, setSearch] = useState('')
+  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false)
   const mounted = useRef(true)
 
   useEffect(
@@ -268,7 +278,7 @@ export default function StreamingView({ torrents, sortCategory, onOpenAdd }) {
     )
 
     return [
-      { key: 'continue', title: t('MyTorrents'), torrents: continueWatching },
+      { key: 'continue', title: t('ContinueWatching'), torrents: continueWatching },
       { key: 'movie', title: t('Movies'), torrents: byCategory('movie') },
       { key: 'tv', title: t('Series'), torrents: byCategory('tv') },
       { key: 'music', title: t('Music'), torrents: byCategory('music') },
@@ -283,22 +293,66 @@ export default function StreamingView({ torrents, sortCategory, onOpenAdd }) {
     return [...pool].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))[0]
   }, [filtered])
 
-  if (!filtered.length) {
+  if (isOffline) {
     return (
-      <EmptyState>
-        <NoImageIcon />
-        <h2>{t('Nothing here yet')}</h2>
-        <p>{t('Add your first torrent to start watching')}</p>
-        <BannerButton onClick={onOpenAdd}>
-          <AddIcon />
-          {t('Add Torrent')}
-        </BannerButton>
-      </EmptyState>
+      <LoadingWrapper>
+        <NoServerConnection />
+      </LoadingWrapper>
+    )
+  }
+
+  if (isLoading && !torrents) {
+    return (
+      <LoadingWrapper>
+        <CircularProgress color='secondary' />
+      </LoadingWrapper>
+    )
+  }
+
+  if (!filtered.length) {
+    const hasAnyTorrents = !!torrents?.length
+    return (
+      <ShowcaseWrapper>
+        {!hasAnyTorrents ? null : (
+          <SearchFieldWrapper>
+            <SearchIcon color='action' />
+            <TextField
+              id='streaming-search'
+              type='search'
+              label={t('Search')}
+              value={search}
+              onChange={event => setSearch(event.target.value)}
+              variant='outlined'
+              size='small'
+              fullWidth
+            />
+          </SearchFieldWrapper>
+        )}
+        <EmptyState>
+          <NoImageIcon />
+          <h2>{hasAnyTorrents ? t('Nothing here yet') : t('NoTorrentsAdded')}</h2>
+          <p>{t('Add your first torrent to start watching')}</p>
+        </EmptyState>
+      </ShowcaseWrapper>
     )
   }
 
   return (
     <>
+      <SearchFieldWrapper style={{ margin: '0 4% 12px', maxWidth: 480 }}>
+        <SearchIcon color='action' />
+        <TextField
+          id='streaming-search'
+          type='search'
+          label={t('Search')}
+          value={search}
+          onChange={event => setSearch(event.target.value)}
+          variant='outlined'
+          size='small'
+          fullWidth
+        />
+      </SearchFieldWrapper>
+
       {featured && (
         <BannerWrapper>
           {featured.poster && <BannerBackdrop src={featured.poster} alt='' aria-hidden='true' />}
