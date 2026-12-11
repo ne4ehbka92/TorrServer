@@ -10,11 +10,14 @@ import {
   Sort as SortIcon,
   SortByAlpha as SortByAlphaIcon,
   Search as SearchIcon,
+  ViewModule as ViewModuleIcon,
+  ViewStream as ViewStreamIcon,
 } from '@material-ui/icons'
 import { echoHost } from 'utils/Hosts'
 import Div100vh from 'react-div-100vh'
 import axios from 'axios'
 import TorrentList from 'components/TorrentList'
+import StreamingView from 'components/StreamingView'
 import DonateSnackbar from 'components/Donate'
 import DonateDialog from 'components/Donate/DonateDialog'
 import useChangeLanguage from 'utils/useChangeLanguage'
