@@ -378,6 +378,8 @@ export const ShowcaseWrapper = styled.div`
   overflow: auto;
   display: flex;
   flex-direction: column;
+  /* Netflix-like cinematic backdrop behind the showcase */
+  background: radial-gradient(120% 80% at 50% 0%, rgba(30, 30, 40, 0.55) 0%, transparent 60%);
 
   @media (max-width: 700px) {
     padding: 10px;

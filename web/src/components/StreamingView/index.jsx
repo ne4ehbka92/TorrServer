@@ -104,7 +104,7 @@ const TorrentModal = ({ torrent, onClose }) => {
       </div>
       {files.length > 0 && (
         <div style={{ padding: '0 24px 16px', fontSize: 12, opacity: 0.7 }}>
-          {files.length} {t("Videos")} · {humanizeSize(torrent.torrent_size)}
+          {files.length} {t('Videos')} · {humanizeSize(torrent.torrent_size)}
         </div>
       )}
     </StyledDialog>
@@ -121,6 +121,7 @@ const PosterCard = ({ torrent, onView, onQuickPlay }) => {
     <PosterTile
       role='button'
       tabIndex={0}
+      data-poster={torrent.hash}
       onClick={() => onView(torrent)}
       onKeyDown={event => {
         if (event.key === 'Enter' || event.key === ' ') {
@@ -130,11 +131,7 @@ const PosterCard = ({ torrent, onView, onQuickPlay }) => {
       }}
     >
       <PosterImageWrapper>
-        {torrent.poster ? (
-          <img src={torrent.poster} alt={title} loading='lazy' decoding='async' />
-        ) : (
-          <NoImageIcon />
-        )}
+        {torrent.poster ? <img src={torrent.poster} alt={title} loading='lazy' decoding='async' /> : <NoImageIcon />}
         <PosterOverlay>
           <div className='overlay-top'>
             <StatusIndicator stat={torrent.stat} />
@@ -207,19 +204,44 @@ export default function StreamingView({ torrents, isLoading, isOffline, sortCate
   const [playing, setPlaying] = useState(null)
   const [search, setSearch] = useState('')
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false)
-  const mounted = useRef(true)
+  const scrollerRef = useRef(null)
 
-  useEffect(
-    () => () => {
-      mounted.current = false
-    },
-    [],
-  )
+  useEffect(() => {
+    document.body.classList.add('streaming-mode')
+    return () => document.body.classList.remove('streaming-mode')
+  }, [])
 
   const filtered = useMemo(() => {
     if (!torrents) return []
-    return torrents.filter(torrent => sortCategory === 'all' || torrent.category === sortCategory)
-  }, [torrents, sortCategory])
+    const byCategory = torrents.filter(torrent => sortCategory === 'all' || torrent.category === sortCategory)
+    const query = search.trim().toLowerCase()
+    if (!query) return byCategory
+    return byCategory.filter(torrent =>
+      [torrent.title, torrent.name].some(name => (name || '').toLowerCase().includes(query)),
+    )
+  }, [torrents, sortCategory, search])
+
+  // Arrow-key navigation between poster cards (Netflix-style remote navigation)
+  useEffect(() => {
+    const root = scrollerRef.current
+    if (!root) return undefined
+    const handleKeyDown = event => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return
+      const active = document.activeElement
+      if (!active || !active.dataset || !active.dataset.poster) return
+      const tiles = Array.from(root.querySelectorAll('[data-poster]'))
+      const index = tiles.indexOf(active)
+      if (index === -1) return
+      const next = tiles[index + (event.key === 'ArrowRight' ? 1 : -1)]
+      if (next) {
+        event.preventDefault()
+        next.focus()
+        next.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' })
+      }
+    }
+    root.addEventListener('keydown', handleKeyDown)
+    return () => root.removeEventListener('keydown', handleKeyDown)
+  }, [filtered.length])
 
   // Load "viewed" history so quick-play can resume at the last unwatched episode
   useEffect(() => {
@@ -313,32 +335,36 @@ export default function StreamingView({ torrents, isLoading, isOffline, sortCate
     const hasAnyTorrents = !!torrents?.length
     return (
       <ShowcaseWrapper>
-        {!hasAnyTorrents ? null : (
-          <SearchFieldWrapper>
-            <SearchIcon color='action' />
-            <TextField
-              id='streaming-search'
-              type='search'
-              label={t('Search')}
-              value={search}
-              onChange={event => setSearch(event.target.value)}
-              variant='outlined'
-              size='small'
-              fullWidth
-            />
-          </SearchFieldWrapper>
-        )}
+        <SearchFieldWrapper style={{ margin: '0 4% 12px', maxWidth: 480 }}>
+          <SearchIcon color='action' />
+          <TextField
+            id='streaming-search'
+            type='search'
+            label={t('Search')}
+            value={search}
+            onChange={event => setSearch(event.target.value)}
+            variant='outlined'
+            size='small'
+            fullWidth
+          />
+        </SearchFieldWrapper>
         <EmptyState>
           <NoImageIcon />
           <h2>{hasAnyTorrents ? t('Nothing here yet') : t('NoTorrentsAdded')}</h2>
           <p>{t('Add your first torrent to start watching')}</p>
+          <BannerButton onClick={() => setIsAddDialogOpen(true)}>
+            <AddIcon />
+            {t('Add')}
+          </BannerButton>
         </EmptyState>
+
+        {isAddDialogOpen && <AddDialog handleClose={() => setIsAddDialogOpen(false)} />}
       </ShowcaseWrapper>
     )
   }
 
   return (
-    <>
+    <ShowcaseWrapper ref={scrollerRef}>
       <SearchFieldWrapper style={{ margin: '0 4% 12px', maxWidth: 480 }}>
         <SearchIcon color='action' />
         <TextField
@@ -363,7 +389,7 @@ export default function StreamingView({ torrents, isLoading, isOffline, sortCate
               <span>{categoryLabel(t, featured.category) || t('MyTorrents')}</span>
               {featured.torrent_size > 0 && <span>· {humanizeSize(featured.torrent_size)}</span>}
               <span>
-                · {playableFromTorrent(featured).length} {t("Videos")}
+                · {playableFromTorrent(featured).length} {t('Videos')}
               </span>
             </BannerMeta>
             <BannerDescription>{fileName(featured.name || featured.title)}</BannerDescription>
@@ -407,6 +433,8 @@ export default function StreamingView({ torrents, isLoading, isOffline, sortCate
           onClose={() => setPlaying(null)}
         />
       )}
-    </>
+
+      {isAddDialogOpen && <AddDialog handleClose={() => setIsAddDialogOpen(false)} />}
+    </ShowcaseWrapper>
   )
 }

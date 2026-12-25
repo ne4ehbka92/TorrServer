@@ -1,5 +1,5 @@
 import CssBaseline from '@material-ui/core/CssBaseline'
-import { createContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Typography from '@material-ui/core/Typography'
 import {
@@ -67,22 +67,12 @@ export default function App() {
     onSuccess: () => setIsOffline(false),
   })
   const [sortABC, setSortABC] = useState(false)
-  const [search, setSearch] = useState('')
   const handleClickSortABC = () => setSortABC(true)
   const handleClickSortDate = () => setSortABC(false)
 
   useEffect(() => {
     axios.get(echoHost()).then(({ data }) => setTorrServerVersion(data))
   }, [])
-
-  const filteredTorrents = useMemo(() => {
-    if (!torrents) return torrents
-    const query = search.trim().toLowerCase()
-    if (!query) return torrents
-    return torrents.filter(torrent =>
-      [torrent.title, torrent.name].some(name => (name || '').toLowerCase().includes(query)),
-    )
-  }, [torrents, search])
 
   return (
     <>
@@ -182,7 +172,7 @@ export default function App() {
 
                 {viewMode === 'streaming' ? (
                   <StreamingView
-                    torrents={filteredTorrents}
+                    torrents={torrents}
                     isLoading={isLoading}
                     isOffline={isOffline}
                     sortCategory={globalCategoryFilter}
