@@ -442,5 +442,10 @@
     "Warnings": "解析警告：",
     "Whitelist": "IP 白名单",
     "WhitelistHint": "留空以禁用白名单。例如：local:127.0.0.1 或 10.0.0.0/8"
-  }
+  },
+  "Streaming": "流媒体",
+  "List": "列表",
+  "ContinueWatching": "继续观看",
+  "Add Torrent": "添加种子",
+  "MyTorrents": "我的种子"
 }

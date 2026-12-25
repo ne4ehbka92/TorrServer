@@ -436,5 +436,15 @@
     "Warnings": "Предупреждения разбора:",
     "Whitelist": "Белый список IP",
     "WhitelistHint": "Пустой список отключает whitelist. Пример: local:127.0.0.1 или 10.0.0.0/8"
-  }
+  },
+  "Videos": "видео",
+  "Nothing here yet": "Здесь пока пусто",
+  "Add your first torrent to start watching": "Добавьте первый торрент, чтобы начать смотреть",
+  "Streaming view": "Витрина",
+  "List view": "Список",
+  "Streaming": "Трансляция",
+  "List": "Список",
+  "ContinueWatching": "Продолжить просмотр",
+  "Add Torrent": "Добавить торрент",
+  "MyTorrents": "Мои торренты"
 }

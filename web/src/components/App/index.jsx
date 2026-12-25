@@ -1,5 +1,6 @@
 import CssBaseline from '@material-ui/core/CssBaseline'
 import { createContext, useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import Typography from '@material-ui/core/Typography'
 import {
   Menu as MenuIcon,
@@ -10,11 +11,14 @@ import {
   Sort as SortIcon,
   SortByAlpha as SortByAlphaIcon,
   Search as SearchIcon,
+  ViewModule as ViewModuleIcon,
+  ViewStream as ViewStreamIcon,
 } from '@material-ui/icons'
 import { echoHost } from 'utils/Hosts'
 import Div100vh from 'react-div-100vh'
 import axios from 'axios'
 import TorrentList from 'components/TorrentList'
+import StreamingView from 'components/StreamingView'
 import DonateSnackbar from 'components/Donate'
 import DonateDialog from 'components/Donate/DonateDialog'
 import useChangeLanguage from 'utils/useChangeLanguage'
@@ -33,14 +37,24 @@ import PWAFooter from './PWAFooter'
 import { PWAInstallationGuide } from './PWAInstallationGuide'
 
 const snackbarIsClosed = JSON.parse(localStorage.getItem('snackbarIsClosed'))
+const storedViewMode = localStorage.getItem('viewMode')
 
 export const DarkModeContext = createContext()
 
 export default function App() {
+  const { t } = useTranslation()
   const [isDrawerOpen, setIsDrawerOpen] = useState(false)
   const [isDonationDialogOpen, setIsDonationDialogOpen] = useState(false)
   const [isSearchDialogOpen, setIsSearchDialogOpen] = useState(false)
   const [torrServerVersion, setTorrServerVersion] = useState('')
+  // 'grid' — classic list of torrents, 'streaming' — Netflix-like showcase
+  const [viewMode, setViewMode] = useState(storedViewMode === 'streaming' ? 'streaming' : 'grid')
+  const toggleViewMode = () =>
+    setViewMode(mode => {
+      const next = mode === 'streaming' ? 'grid' : 'streaming'
+      localStorage.setItem('viewMode', next)
+      return next
+    })
 
   const [isDarkMode, currentThemeMode, updateThemeMode, muiTheme] = useMaterialUITheme()
   const [currentLang, changeLang] = useChangeLanguage()
@@ -87,7 +101,7 @@ export default function App() {
                     style={{
                       justifySelf: 'end',
                       display: 'grid',
-                      gridTemplateColumns: isStandaloneApp ? 'repeat(4, 1fr)' : 'repeat(3, 1fr)',
+                      gridTemplateColumns: isStandaloneApp ? 'repeat(5, 1fr)' : 'repeat(4, 1fr)',
                       gap: '10px',
                     }}
                   >
@@ -96,6 +110,13 @@ export default function App() {
                         <SearchIcon />
                       </HeaderToggle>
                     )}
+
+                    <HeaderToggle
+                      onClick={toggleViewMode}
+                      title={viewMode === 'streaming' ? t('List') : t('Streaming')}
+                    >
+                      {viewMode === 'streaming' ? <ViewModuleIcon /> : <ViewStreamIcon />}
+                    </HeaderToggle>
 
                     <HeaderToggle onClick={() => (sortABC === true ? handleClickSortDate() : handleClickSortABC())}>
                       {sortABC === true ? <SortByAlphaIcon /> : <SortIcon />}
@@ -149,13 +170,22 @@ export default function App() {
                   setGlobalFilterCategory={setGlobalFilterCategory}
                 />
 
-                <TorrentList
-                  isOffline={isOffline}
-                  torrents={torrents}
-                  isLoading={isLoading}
-                  sortABC={sortABC}
-                  sortCategory={globalCategoryFilter}
-                />
+                {viewMode === 'streaming' ? (
+                  <StreamingView
+                    torrents={torrents}
+                    isLoading={isLoading}
+                    isOffline={isOffline}
+                    sortCategory={globalCategoryFilter}
+                  />
+                ) : (
+                  <TorrentList
+                    isOffline={isOffline}
+                    torrents={torrents}
+                    isLoading={isLoading}
+                    sortABC={sortABC}
+                    sortCategory={globalCategoryFilter}
+                  />
+                )}
 
                 <PWAFooter
                   isOffline={isOffline}

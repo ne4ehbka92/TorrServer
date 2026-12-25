@@ -436,5 +436,10 @@
     "Warnings": "Avertissements d'analyse :",
     "Whitelist": "Liste blanche IP",
     "WhitelistHint": "Laisser vide pour désactiver. Exemple : local:127.0.0.1 ou 10.0.0.0/8"
-  }
+  },
+  "Streaming": "Diffusion",
+  "List": "Liste",
+  "ContinueWatching": "Reprendre le visionnage",
+  "Add Torrent": "Ajouter un torrent",
+  "MyTorrents": "Mes torrents"
 }
